@@ -37,7 +37,7 @@ export const Benefits = () => {
         paragraph={"Discover the key benefits of partnering with us."}
         title={"Maximize efficiency and impact"}
       />
-      <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-5 md:gap-7 lg:gap-9 sm:mt-6 md:mt-7 lg:mt-8">
+      <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-5 md:gap-7 lg:gap-9">
         {data.map((item) => {
           const Icon = item.icon; // store icon component
           return (

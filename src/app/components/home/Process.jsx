@@ -33,7 +33,7 @@ export const Process = () => {
         paragraph={"A simple, effective approach to deliver excellence."}
         title={"Your path to excellence"}
       />
-      <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-3 md:gap-4 lg:gap-5 mt-8">
+      <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-5 md:gap-7 lg:gap-9">
         {data.map((data) => (
           <div key={data.id} className="col-span-1 text-white sm:p-4 md:p-5 lg:p-6 bg-[rgba(49,48,48,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl">
             <Image width={100} height={50} alt="Not Found" src={data.image} />

@@ -1,20 +1,29 @@
 import { Benefits } from "./components/home/Benefits";
+import { Contacts } from "./components/home/Contacts";
+import { FAQ } from "./components/home/FAQ";
 import { Footer } from "./components/home/Footer";
 import { Navbar } from "./components/home/Navbar";
 import { Process } from "./components/home/Process";
+import { Radison } from "./components/home/Radison";
 import { Services } from "./components/home/Services";
+import { Testimonials } from "./components/home/Testimonials";
 import { WeAre } from "./components/home/WeAre";
 
 export default function Home() {
   return (
     <>
-     <Navbar/>
-     <WeAre/>
-     <Process/>
-     <Services/>
-     <Benefits/>
+      <Navbar />
+      <WeAre />
+      <Process />
+      <Services />
+      <Benefits />
 
-     <Footer/>
+      <Testimonials />
+      <Contacts />
+      <FAQ />
+      <Radison />
+
+      <Footer />
     </>
   );
 }

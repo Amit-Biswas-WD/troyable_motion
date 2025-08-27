@@ -43,7 +43,7 @@ export const Services = () => {
         title="Innovative services for growth"
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:mt-6 md:mt-7 lg:mt-8 auto-rows-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-5 md:gap-7 lg:gap-9 auto-rows-auto">
         {/* First row: first 2 cards */}
         {data.slice(0, 2).map((item, index) => (
           <div
@@ -88,7 +88,7 @@ export const Services = () => {
         </div>
 
         {/* Third row: last 2 cards */}
-        <div className="md:col-span-2 lg:col-span-3 flex flex-col md:flex-row lg:flex-row gap-6">
+        <div className="md:col-span-2 lg:col-span-3 flex flex-col md:flex-row lg:flex-row sm:gap-5 md:gap-7 lg:gap-9">
           {data.slice(3).map((item, index) => (
             <div
               key={index + 3}
