@@ -33,7 +33,7 @@ export const FAQ = () => {
   };
 
   return (
-    <section className="container mx-auto sm:px-7 md:px-8 lg:px-10">
+    <section className="max-w-[1200px] mx-auto sm:px-7 md:px-8 lg:px-10">
       <div className="mx-auto px-4 max-w-[950px]">
         <SectionTitle
           heading={"FAQs"}

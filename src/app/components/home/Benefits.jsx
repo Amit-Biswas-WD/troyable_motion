@@ -38,15 +38,12 @@ export const Benefits = () => {
         title={"Maximize efficiency and impact"}
       />
       <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-5 md:gap-7 lg:gap-9">
-        {data.map((item, index) => {
+        {data.map((item) => {
           const Icon = item.icon;
           return (
             <div
               key={item.id}
-              className={`
-                col-span-1 bg-white/4 border border-[rgba(255,255,255,0.1)] rounded-3xl sm:p-4 md:p-6 lg:p-8 text-white
-                ${index === 2 ? "md:col-span-2 lg:col-span-1" : ""}
-              `}
+              className="col-span-1 rounded-3xl sm:p-4 md:p-6 lg:p-8 text-white border border-[rgba(255,255,255,0.1)] bg-[radial-gradient(circle_at_top_right,_rgba(00,00,235,0.5),_rgba(49,48,48,0.06))]"
             >
               <div className="w-10 h-10 rounded-xl bg-white/[8%]">
                 <Icon className="text-4xl w-10 h-10 text-white mb-3 p-[6px] mx-auto" />
@@ -54,11 +51,7 @@ export const Benefits = () => {
               <p className="text-xl sm:text-2xl md:text-2xl font-semibold my-4">
                 {item.title}
               </p>
-              <p
-                className={`text-base font-normal text-white/70 blur-[0.5px] ${
-                  index === 2 ? "max-w-full" : "max-w-[410px]"
-                }`}
-              >
+              <p className="text-base font-normal text-white/70 blur-[0.5px] max-w-[410px]">
                 {item.description}
               </p>
             </div>

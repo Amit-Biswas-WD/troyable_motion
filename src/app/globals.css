@@ -3,6 +3,5 @@
 
 body {
   background: #0d0d0d;
-  /* font-family: "Outfit" "Outfit Placeholder" sans-serif; */
-  font-family: "Outfit" "Outfit Placeholder" sans-serif "Outfit";
+  font-family: "Outfit", "Outfit Placeholder", sans-serif;
 }

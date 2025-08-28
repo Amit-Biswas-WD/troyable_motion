@@ -2,7 +2,7 @@ import { SectionTitle } from "../SectionTitle";
 
 export const WeAre = () => {
   return (
-    <section className="container mx-auto text-white my-32 sm:px-7 md:px-8 lg:px-10">
+    <section className="max-w-[1200px] mx-auto text-white my-32 sm:px-7 md:px-8 lg:px-10">
       <SectionTitle
         heading={"Who We Are"}
         title={

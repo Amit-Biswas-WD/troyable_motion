@@ -1,7 +1,10 @@
+"use client";
+import { useState } from "react";
 import { Button } from "../Button";
 import { H1, H3 } from "../HeadingStyle";
 import { OutlineButton } from "../OutlineButton";
 import Marquee from "react-fast-marquee";
+import { motion, AnimatePresence } from "framer-motion";
 
 const navData = [
   { id: 1, title: "Process" },
@@ -12,17 +15,18 @@ const navData = [
 ];
 
 export const Navbar = () => {
+  const [open, setOpen] = useState(false);
+
   return (
     <header className="w-full h-[100%]">
-      {/* Navbar */}
-      <div className="container mx-auto md:block sm:hidden  px-12 py-6">
-        <div className="flex items-center justify-between h-[60px] px-8 py-9 bg-[#000000] border border-white/15 rounded-lg">
+      <div className="max-w-[1200px] mx-auto px-4 py-4">
+        <div className="flex items-center justify-between h-[60px] px-6 bg-[#000000] border border-white/15 rounded-lg">
           {/* Logo */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center sm:gap-1 md:gap-2 lg:gap-3">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="25.714"
-              height="26.25"
+              width="24.714"
+              height="25.25"
               fill="none"
               overflow="visible"
             >
@@ -31,31 +35,78 @@ export const Navbar = () => {
                 fill="rgb(255, 255, 255)"
               />
             </svg>
-            <H3
-              className="text-[14px] font-normal text-white"
+            {/* <H3
+              className="md:text-[10px] lg:text-[14px] font-normal text-white"
               nameH3={"Radison"}
-            />
+            /> */}
+            <h2 className="sm:text-[20px] md:text-[24px] lg:text-[40px] font-medium text-white">
+              Radison
+            </h2>
           </div>
 
-          {/* Nav Links */}
-          <ul className="flex items-center space-x-6">
+          {/* Desktop Nav */}
+          <ul className="hidden md:flex items-center sm:space-x-6 md:space-x-3">
             {navData.map((nav) => (
               <li
-                className="text-white text-base font-medium cursor-pointer transition-colors px-3 py-1 rounded-lg hover:bg-gray-900"
                 key={nav.id}
+                className="text-white text-base font-medium cursor-pointer transition-colors px-3 py-1 rounded-lg hover:bg-gray-900"
               >
                 {nav.title}
               </li>
             ))}
           </ul>
 
-          {/* Button */}
-          <Button text={"Get Started"} />
+          {/* Desktop Button */}
+          <div className="hidden md:block">
+            <Button
+              className={
+                "md:text-[12px] md:px-2 md:py-2 lg:px-4 lg:py-3 lg:text-base"
+              }
+              text={"Get Started"}
+            />
+          </div>
+
+          {/* Mobile Hamburger */}
+          <div className="md:hidden">
+            <button
+              onClick={() => setOpen(!open)}
+              className="text-white focus:outline-none text-2xl"
+            >
+              {open ? "✖" : "☰"}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className="md:hidden mt-2 rounded-lg bg-[#000000] border border-white/15 px-6 py-4"
+            >
+              <ul className="flex flex-col space-y-4">
+                {navData.map((nav) => (
+                  <li
+                    key={nav.id}
+                    className="text-white text-base font-medium cursor-pointer transition-colors px-3 py-1 rounded-lg hover:bg-gray-900"
+                  >
+                    {nav.title}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4">
+                <Button text={"Get Started"} />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Banner Section */}
-      <div className="container mx-auto text-center py-12 px-6">
+      <div className="max-w-[1200px] mx-auto text-center py-12 px-6">
         <div className="">
           <h2 className="inline-flex justify-center items-center sm:gap-2 md:gap-3 lg:gap-4 text-white sm:text-[12px] md:text-[14px] lg:text-base border border-white/15 sm:py-[6px] md:py-[8px] lg:py-2 sm:px-2 md:px-3 lg:px-4 w-fit rounded-lg bg-white/5">
             <svg

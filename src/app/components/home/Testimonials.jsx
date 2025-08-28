@@ -59,7 +59,7 @@ const data = [
 
 export const Testimonials = () => {
   return (
-    <section className="container mx-auto my-32 sm:px-7 md:px-8 lg:px-10">
+    <section className="max-w-[1200px] mx-auto my-32 sm:px-7 md:px-8 lg:px-10">
       <SectionTitle
         heading={"Testimonials"}
         paragraph={"Discover how we’ve driven growth and innovation."}
