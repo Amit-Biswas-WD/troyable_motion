@@ -5,3 +5,8 @@ body {
   background: #0d0d0d;
   font-family: "Outfit", "Outfit Placeholder", sans-serif;
 }
+
+
+html {
+  scroll-behavior: smooth;
+}

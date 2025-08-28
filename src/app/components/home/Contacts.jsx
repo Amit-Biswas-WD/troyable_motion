@@ -16,25 +16,25 @@ export const Contacts = () => {
   };
 
   return (
-    <section className="max-w-[1200px] mx-auto my-32 sm:px-7 md:px-8 lg:px-10">
+    <section id="contact" className="scroll-mt-[80px] max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-7">
       <SectionTitle heading={"Contacts"} paragraph={""} title={""} />
-      <div className="grid md:grid-cols-2 sm:grid-cols-1 sm:gap-6 md:gap-8 lg:gap-10">
-        <div className="w-full text-center md:text-left mx-auto md:order-1 sm:order-1">
+      <div className="grid md:grid-cols-2 grid-cols-1 gap-6 md:gap-8 lg:gap-10">
+        <div className="w-full text-center md:text-left mx-auto md:order-1 order-1">
           <H2
-            className="sm:max-w-[500px] md:max-w-[460px] lg:max-w-[600px] 
-               sm:text-[28px] md:text-[40px] lg:text-[50px] 
+            className="max-w-[500px] md:max-w-[460px] lg:max-w-[600px] 
+               text-[28px] md:text-[40px] lg:text-[50px] 
                font-medium text-white mx-auto md:mx-0"
             nameH2={"Ask whatever you have in your mind"}
           />
           <p
-            className="sm:text-base md:text-base lg:text-lg font-normal 
+            className="text-base md:text-base lg:text-lg font-normal 
                 text-white/80 blur-[0.4px] my-3 mb-8 
                 max-w-[533px] mx-auto md:mx-0"
           >
             Whether you have questions or are ready to discuss your business,
             we’re here to help. Reach out today.
           </p>
-          <ul className="text-base font-light blur-[0.4px] space-y-2 sm:flex sm:flex-col sm:items-center md:items-start">
+          <ul className="text-base font-light blur-[0.4px] space-y-2 flex flex-col items-center md:items-start">
             <li className="flex items-center gap-3 text-white/70">
               <MdOutlineEmail className="w-6 h-6" />
               Wadmin@raddision.com
@@ -50,7 +50,7 @@ export const Contacts = () => {
           </ul>
         </div>
 
-        <div className="text-[#ffffffb3] md:order-2 sm:order-2 md:px-6">
+        <div className="text-[#ffffffb3] md:order-2 order-2 md:px-6">
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Name */}
             <div>

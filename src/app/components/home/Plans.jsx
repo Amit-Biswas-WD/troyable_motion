@@ -66,14 +66,14 @@ const data = [
 
 export const Plans = () => {
   return (
-    <section className="max-w-[1200px] mx-auto my-32 sm:px-7 md:px-8 lg:px-10">
+    <section id="plans" className="scroll-mt-[80px] max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-7">
       <SectionTitle
         heading={"Plans"}
         paragraph={"Transparent pricing designed to fit your requirements."}
         title={"Flexible plans for growth"}
       />
 
-      <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-5 md:gap-7 lg:gap-9">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-6">
         {data.map((item, index) => {
           const Icon = item.icon;
           return (
@@ -81,7 +81,7 @@ export const Plans = () => {
               key={item.id}
               className={`
           bg-white/4 border border-[rgba(255,255,255,0.1)] 
-          rounded-4xl sm:px-5 md:px-6 lg:px-7 sm:py-4 md:py-5 lg:py-6 text-white
+          rounded-4xl px-5 md:px-6 lg:px-7 py-4 md:py-5 lg:py-6 text-white
           ${index === 2 ? "md:col-span-2 lg:col-span-1" : "col-span-1"}
         `}
             >
@@ -92,7 +92,7 @@ export const Plans = () => {
                 </p>
               </div>
 
-              <h2 className="sm:text-[36px] md:text-[44px] lg:text-[50px] font-medium text-white text-[35px] my-3">
+              <h2 className="text-[36px] md:text-[44px] lg:text-[50px] font-medium text-white mb-2 mt-[8px]">
                 {item.price}
                 <span className="text-base text-white font-light">
                   {item.day}
@@ -107,13 +107,13 @@ export const Plans = () => {
                 {item.description}
               </p>
 
-              <Button className={"w-full my-8"} text={item.action} />
+              <Button className={"w-full my-5"} text={item.action} />
 
               <div className="mb-4 space-y-2">
                 {item.features.map((feature, fIndex) => (
                   <div key={fIndex} className="flex items-center gap-2 blur-[0.4px]">
                     <div className="p-2 bg-white/[12%] rounded-[9px]">
-                      <GoCheck className="text-white w-4 h-4" />
+                      <GoCheck className="text-white w-[14px] h-[14px]" />
                     </div>
                     <p className="text-base font-normal">{feature}</p>
                   </div>
