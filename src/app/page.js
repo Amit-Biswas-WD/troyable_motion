@@ -3,6 +3,7 @@ import { Contacts } from "./components/home/Contacts";
 import { FAQ } from "./components/home/FAQ";
 import { Footer } from "./components/home/Footer";
 import { Navbar } from "./components/home/Navbar";
+import { Plans } from "./components/home/Plans";
 import { Process } from "./components/home/Process";
 import { Radison } from "./components/home/Radison";
 import { Services } from "./components/home/Services";
@@ -17,7 +18,7 @@ export default function Home() {
       <Process />
       <Services />
       <Benefits />
-
+      <Plans />
       <Testimonials />
       <Contacts />
       <FAQ />
