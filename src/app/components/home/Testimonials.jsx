@@ -59,19 +59,19 @@ const data = [
 
 export const Testimonials = () => {
   return (
-    <section className="container mx-auto my-32">
+    <section className="container mx-auto my-32 sm:px-7 md:px-8 lg:px-10">
       <SectionTitle
         heading={"Testimonials"}
         paragraph={"Discover how we’ve driven growth and innovation."}
         title={"Trusted by satisfied clients"}
       />
-      <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-5 md:gap-7 lg:gap-9">
+      <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-4 md:gap-5 lg:gap-6">
         {data.map((item) => (
           <div
             key={item.id}
-            className="col-span-1 bg-[rgba(49,48,48,0.06)] border border-[rgba(255,255,255,0.1)] rounded-3xl sm:p-4 md:p-6 lg:p-8 text-white max-w-[553px]"
+            className="col-span-1 bg-[rgba(49,48,48,0.06)] border border-[rgba(255,255,255,0.1)] rounded-4xl sm:px-4 md:px-6 lg:px-8 sm:py-3 md:py-4 lg:py-5 text-white max-w-[553px]"
           >
-            <p className="text-white/70 font-normal text-base">
+            <p className="text-white/70 font-normal text-base blur-[0.5px]">
               "{item.review}"
             </p>
             <div className="flex flex-col sm:flex-row items-center sm:items-start sm:gap-5 md:gap-5 lg:gap-6 mt-6 mx-auto">
@@ -82,10 +82,10 @@ export const Testimonials = () => {
 
               {/* Text */}
               <div className="mt-3 sm:mt-0">
-                <p className="text-xl sm:text-2xl md:text-2xl font-semibold">
+                <p className="text-lg text-white font-normal">
                   {item.name}
                 </p>
-                <p className="text-white/70 font-normal text-base flex items-center sm:gap-1 md:gap-2">
+                <p className="text-white/70 font-light text-base flex items-center sm:gap-1 md:gap-2 blur-[0.5px]">
                   {item.role} :<span>{item.company}</span>
                 </p>
               </div>

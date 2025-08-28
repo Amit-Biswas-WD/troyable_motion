@@ -1,5 +1,5 @@
 import { Button } from "../Button";
-import { H1, H2, H3 } from "../HeadingStyle";
+import { H1, H3 } from "../HeadingStyle";
 import { OutlineButton } from "../OutlineButton";
 import Marquee from "react-fast-marquee";
 
@@ -13,46 +13,51 @@ const navData = [
 
 export const Navbar = () => {
   return (
-    <header className="w-full h-[100%] bg-black">
+    <header className="w-full h-[100%]">
       {/* Navbar */}
-      <div className="container mx-auto flex items-center justify-between h-[60px] px-6 mb-12">
-        {/* Logo */}
-        <div className="flex items-center gap-3">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="25.714"
-            height="26.25"
-            fill="none"
-            overflow="visible"
-          >
-            <path
-              d="M 12.857 6.563 C 12.857 10.187 9.979 13.125 6.429 13.125 L 0 13.125 L 0 6.563 C 0 2.938 2.878 0 6.429 0 C 9.979 0 12.857 2.938 12.857 6.563 Z M 12.857 19.688 C 12.857 16.063 15.735 13.125 19.286 13.125 L 25.714 13.125 L 25.714 19.688 C 25.714 23.312 22.836 26.25 19.286 26.25 C 15.735 26.25 12.857 23.312 12.857 19.688 Z M 0 19.688 C 0 23.312 2.878 26.25 6.429 26.25 L 12.857 26.25 L 12.857 19.688 C 12.857 16.063 9.979 13.125 6.429 13.125 C 2.878 13.125 0 16.063 0 19.688 Z M 25.714 6.563 C 25.714 2.938 22.836 0 19.286 0 L 12.857 0 L 12.857 6.563 C 12.857 10.187 15.735 13.125 19.286 13.125 C 22.836 13.125 25.714 10.187 25.714 6.563 Z"
-              fill="rgb(255, 255, 255)"
-            />
-          </svg>
-          <H3 className="text-xl font-normal text-white" nameH3={"Radison"} />
-        </div>
-
-        {/* Nav Links */}
-        <ul className="flex items-center space-x-6">
-          {navData.map((nav) => (
-            <li
-              className="text-white text-base font-medium cursor-pointer transition-colors px-3 py-1 rounded-lg hover:bg-gray-900"
-              key={nav.id}
+      <div className="container mx-auto md:block sm:hidden  px-12 py-6">
+        <div className="flex items-center justify-between h-[60px] px-8 py-9 bg-[#000000] border border-white/15 rounded-lg">
+          {/* Logo */}
+          <div className="flex items-center gap-3">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="25.714"
+              height="26.25"
+              fill="none"
+              overflow="visible"
             >
-              {nav.title}
-            </li>
-          ))}
-        </ul>
+              <path
+                d="M 12.857 6.563 C 12.857 10.187 9.979 13.125 6.429 13.125 L 0 13.125 L 0 6.563 C 0 2.938 2.878 0 6.429 0 C 9.979 0 12.857 2.938 12.857 6.563 Z M 12.857 19.688 C 12.857 16.063 15.735 13.125 19.286 13.125 L 25.714 13.125 L 25.714 19.688 C 25.714 23.312 22.836 26.25 19.286 26.25 C 15.735 26.25 12.857 23.312 12.857 19.688 Z M 0 19.688 C 0 23.312 2.878 26.25 6.429 26.25 L 12.857 26.25 L 12.857 19.688 C 12.857 16.063 9.979 13.125 6.429 13.125 C 2.878 13.125 0 16.063 0 19.688 Z M 25.714 6.563 C 25.714 2.938 22.836 0 19.286 0 L 12.857 0 L 12.857 6.563 C 12.857 10.187 15.735 13.125 19.286 13.125 C 22.836 13.125 25.714 10.187 25.714 6.563 Z"
+                fill="rgb(255, 255, 255)"
+              />
+            </svg>
+            <H3
+              className="text-[14px] font-normal text-white"
+              nameH3={"Radison"}
+            />
+          </div>
 
-        {/* Button */}
-        <Button text={"Get Started"} />
+          {/* Nav Links */}
+          <ul className="flex items-center space-x-6">
+            {navData.map((nav) => (
+              <li
+                className="text-white text-base font-medium cursor-pointer transition-colors px-3 py-1 rounded-lg hover:bg-gray-900"
+                key={nav.id}
+              >
+                {nav.title}
+              </li>
+            ))}
+          </ul>
+
+          {/* Button */}
+          <Button text={"Get Started"} />
+        </div>
       </div>
 
       {/* Banner Section */}
       <div className="container mx-auto text-center py-12 px-6">
         <div className="">
-          <h2 className="flex justify-center items-center gap-3 text-white">
+          <h2 className="inline-flex justify-center items-center sm:gap-2 md:gap-3 lg:gap-4 text-white sm:text-[12px] md:text-[14px] lg:text-base border border-white/15 sm:py-[6px] md:py-[8px] lg:py-2 sm:px-2 md:px-3 lg:px-4 w-fit rounded-lg bg-white/5">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="25.714"
@@ -69,11 +74,11 @@ export const Navbar = () => {
           </h2>
 
           <H1
-            className="max-w-[900px] mx-auto text-center my-6"
+            className="sm:max-w-[380px] md:max-w-[640px] lg:max-w-[900px] mx-auto text-center my-6"
             nameH1={"Transforming workflows with AI powered automation"}
           />
 
-          <p className="max-w-[500px] mx-auto text-lg font-normal text-white/80">
+          <p className="sm:max-w-[360px] md:max-w-[490px] lg:max-w-[500px] mx-auto sm:text-base md:text-base lg:text-lg font-normal text-white/80">
             Experience the future of business with intelligent, scalable
             automation solutions tailored to your needs
           </p>
@@ -81,13 +86,21 @@ export const Navbar = () => {
         <div className="flex justify-center gap-6 my-8">
           <Button text={"Our Service"} />
           <OutlineButton OutLine={"See Plans"} />
-        </div> 
-        <div className="w-full text-white mt-20">
-          <Marquee gradient={false} speed={50}  pauseOnHover={true}>
-            <h2 className="sm:text-base md:text-lg lg:text-xl sm:font-medium md:font-semibold lg:font-bold mr-8">MyComponent 1</h2>
-            <h2 className="sm:text-base md:text-lg lg:text-xl sm:font-medium md:font-semibold lg:font-bold mr-8">MyComponent 2</h2>
-            <h2 className="sm:text-base md:text-lg lg:text-xl sm:font-medium md:font-semibold lg:font-bold mr-8">MyComponent 3</h2>
-            <h2 className="sm:text-base md:text-lg lg:text-xl sm:font-medium md:font-semibold lg:font-bold mr-8">MyComponent 4</h2>
+        </div>
+        <div className="sm:max-w-[360px] md:max-w-[460px] lg:max-w-[440px] mx-auto text-white mt-20">
+          <Marquee gradient={false} speed={50} pauseOnHover={true}>
+            <h2 className="sm:text-base md:text-lg lg:text-xl sm:font-medium md:font-semibold lg:font-bold mr-8">
+              MyComponent 1
+            </h2>
+            <h2 className="sm:text-base md:text-lg lg:text-xl sm:font-medium md:font-semibold lg:font-bold mr-8">
+              MyComponent 2
+            </h2>
+            <h2 className="sm:text-base md:text-lg lg:text-xl sm:font-medium md:font-semibold lg:font-bold mr-8">
+              MyComponent 3
+            </h2>
+            <h2 className="sm:text-base md:text-lg lg:text-xl sm:font-medium md:font-semibold lg:font-bold mr-8">
+              MyComponent 4
+            </h2>
           </Marquee>
         </div>
       </div>

@@ -4,7 +4,6 @@ import { SectionTitle } from "../SectionTitle";
 import { PiStackSimple } from "react-icons/pi";
 import { GoStack } from "react-icons/go";
 import { PiStackPlusLight } from "react-icons/pi";
-import { H2 } from "../HeadingStyle";
 import { Button } from "../Button";
 import { GoCheck } from "react-icons/go";
 
@@ -16,7 +15,8 @@ const data = [
     title: "Go with this plan",
     description:
       "Essential tools and features for starting your journey with ease.",
-    price: "$480/month",
+    price: "$480",
+    day: "/month",
     features: [
       "Basic workflow automation",
       "Basic chatbot development",
@@ -33,7 +33,8 @@ const data = [
     title: "Go with this plan",
     description:
       "Advanced capabilities designed to meet growing business needs.",
-    price: "$49/mo",
+    price: "$49",
+    day: "/month",
     features: [
       "Advance workflow automation",
       "Advance chatbot development",
@@ -51,6 +52,7 @@ const data = [
     description:
       "Comprehensive solutions tailored for large-scale business success.",
     price: "Custom",
+    day: "",
     features: [
       "Custom workflow automation",
       "Custom chatbot development",
@@ -64,7 +66,7 @@ const data = [
 
 export const Plans = () => {
   return (
-    <section className="container mx-auto my-32">
+    <section className="container mx-auto my-32 sm:px-7 md:px-8 lg:px-10">
       <SectionTitle
         heading={"Plans"}
         paragraph={"Transparent pricing designed to fit your requirements."}
@@ -72,35 +74,47 @@ export const Plans = () => {
       />
 
       <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-5 md:gap-7 lg:gap-9">
-        {data.map((item) => {
+        {data.map((item, index) => {
           const Icon = item.icon;
           return (
             <div
               key={item.id}
-              className="col-span-1 bg-[rgba(49,48,48,0.06)] border border-[rgba(255,255,255,0.1)] rounded-3xl sm:p-4 md:p-6 lg:p-8 text-white max-w-[553px] mx-auto"
+              className={`
+          bg-white/4 border border-[rgba(255,255,255,0.1)] 
+          rounded-4xl sm:px-5 md:px-6 lg:px-7 sm:py-4 md:py-5 lg:py-6 text-white
+          ${index === 2 ? "md:col-span-2 lg:col-span-1" : "col-span-1"}
+        `}
             >
               <div className="flex items-center gap-2">
-                <Icon className="text-4xl w-10 h-10 text-white mb-3 p-[6px]" />
-
-                <p className="text-white text-base font-light mb-2">
+                <Icon className="text-4xl w-10 h-10 text-white p-[6px]" />
+                <p className="text-white text-base font-light">
                   <span>{item.category}</span>
                 </p>
               </div>
 
-              <H2
-                className={"text-white/70 text-4xl mb-3"}
-                nameH2={item.price}
-              />
+              <h2 className="sm:text-[36px] md:text-[44px] lg:text-[50px] font-medium text-white text-[35px] my-3">
+                {item.price}
+                <span className="text-base text-white font-light">
+                  {item.day}
+                </span>
+              </h2>
 
-              <p className="text-base font-light mb-4">{item.description}</p>
+              <p
+                className={`text-base font-light mb-4 text-white/70 blur-[0.5px] ${
+                  index === 2 ? "max-w-full" : "max-w-[280px]"
+                }`}
+              >
+                {item.description}
+              </p>
 
-              <Button className={"w-full"} text={item.action} />
+              <Button className={"w-full my-8"} text={item.action} />
 
-              {/* Features List */}
               <div className="mb-4 space-y-2">
-                {item.features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-2">
-                    <GoCheck className="text-white" />
+                {item.features.map((feature, fIndex) => (
+                  <div key={fIndex} className="flex items-center gap-2 blur-[0.4px]">
+                    <div className="p-2 bg-white/[12%] rounded-[9px]">
+                      <GoCheck className="text-white w-4 h-4" />
+                    </div>
                     <p className="text-base font-normal">{feature}</p>
                   </div>
                 ))}

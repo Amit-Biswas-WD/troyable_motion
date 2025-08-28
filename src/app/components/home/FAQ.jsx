@@ -33,7 +33,7 @@ export const FAQ = () => {
   };
 
   return (
-    <section className="container mx-auto">
+    <section className="container mx-auto sm:px-7 md:px-8 lg:px-10">
       <div className="mx-auto px-4 max-w-[950px]">
         <SectionTitle
           heading={"FAQs"}
@@ -44,14 +44,14 @@ export const FAQ = () => {
         {/* Accordion */}
         <div className="space-y-6">
           {faqs.map((faq, index) => (
-            <div key={index} className="bg-white/[8%] px-6 py-4 rounded-[15px]">
+            <div key={index} className="bg-white/[3%] px-7 py-5 rounded-[15px]">
               <button
                 onClick={() => toggleFAQ(index)}
-                className="flex justify-between items-center w-full text-left text-white text-lg font-medium focus:outline-none"
+                className="flex justify-between items-center w-full text-left text-white text-base font-medium focus:outline-none blur-[0.3px]"
               >
                 {faq.question}
                 <svg
-                  className={`w-5 h-5 transition-transform duration-300 ${
+                  className={`w-5 h-5 transition-transform duration-500 ease-in-out ${
                     openIndex === index
                       ? "rotate-180 text-gray-500"
                       : "text-gray-500"
@@ -69,11 +69,18 @@ export const FAQ = () => {
                 </svg>
               </button>
 
-              {openIndex === index && (
-                <p className="mt-3 text-gray-400 text-base leading-relaxed">
+              {/* Answer */}
+              <div
+                className={`transition-all duration-500 ease-in-out overflow-hidden ${
+                  openIndex === index
+                    ? "max-h-96 opacity-100 mt-3"
+                    : "max-h-0 opacity-0"
+                }`}
+              >
+                <p className="text-white/70 blur-[0.5px] text-base leading-relaxed">
                   {faq.answer}
                 </p>
-              )}
+              </div>
             </div>
           ))}
         </div>

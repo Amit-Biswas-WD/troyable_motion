@@ -36,19 +36,19 @@ const data = [
 
 export const Services = () => {
   return (
-    <section className="container mx-auto my-32">
+    <section className="container mx-auto my-32 sm:px-7 md:px-8 lg:px-10">
       <SectionTitle
         heading="Services"
         paragraph="Tailored solutions to streamline, innovate, and grow."
         title="Innovative services for growth"
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-5 md:gap-7 lg:gap-9 auto-rows-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-4 md:gap-5 lg:gap-6 auto-rows-auto">
         {/* First row: first 2 cards */}
         {data.slice(0, 2).map((item, index) => (
           <div
             key={index}
-            className="bg-[rgba(49,48,48,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl text-white p-6 flex flex-col"
+            className="bg-white/4 border border-[rgba(255,255,255,0.1)] rounded-xl text-white p-6 flex flex-col"
           >
             <div className="w-full flex justify-center sm:justify-start mb-4">
               <Image
@@ -59,17 +59,17 @@ export const Services = () => {
                 className="w-32 h-16 sm:w-36 sm:h-20 md:w-40 md:h-24 object-contain"
               />
             </div>
-            <p className="text-xl sm:text-2xl md:text-2xl font-semibold mb-2">
+            <p className="text-[22px] font-normal mb-2 text-white">
               {item.title}
             </p>
-            <p className="text-sm sm:text-base md:text-base text-white/70">
+            <p className="text-base font-normal text-white/70 blur-[0.5px]">
               {item.description}
             </p>
           </div>
         ))}
 
         {/* Second row: third card full width on md */}
-        <div className="md:col-span-2 lg:col-span-1 bg-[rgba(49,48,48,0.06)] border border-[rgba(255,255,255,0.1)] rounded-xl p-6 flex flex-col text-white">
+        <div className="md:col-span-2 lg:col-span-1 bg-white/4 border border-[rgba(255,255,255,0.1)] rounded-xl p-6 flex flex-col text-white">
           <div className="bg-[rgba(49,48,48,0.06)] w-full flex justify-center sm:justify-start mb-4">
             <Image
               src={data[2].image}
@@ -79,20 +79,20 @@ export const Services = () => {
               className="w-32 h-16 sm:w-36 sm:h-20 md:w-40 md:h-24 object-contain"
             />
           </div>
-          <p className="text-xl sm:text-2xl md:text-2xl font-semibold mb-2">
+          <p className="text-[22px] font-normal mb-2 text-white">
             {data[2].title}
           </p>
-          <p className="text-sm sm:text-base md:text-base text-white/70">
+          <p className="text-base font-normal text-white/70 blur-[0.5px]">
             {data[2].description}
           </p>
         </div>
 
         {/* Third row: last 2 cards */}
-        <div className="md:col-span-2 lg:col-span-3 flex flex-col md:flex-row lg:flex-row sm:gap-5 md:gap-7 lg:gap-9">
+        <div className="md:col-span-2 lg:col-span-3 flex flex-col md:flex-row lg:flex-row sm:gap-4 md:gap-5 lg:gap-6">
           {data.slice(3).map((item, index) => (
             <div
               key={index + 3}
-              className="bg-[rgba(49,48,48,0.06)] border border-[rgba(255,255,255,0.1)] flex-1 rounded-xl p-6 flex flex-col text-white"
+              className="bg-white/4 border border-[rgba(255,255,255,0.1)] flex-1 rounded-xl p-6 flex flex-col text-white"
             >
               <div className="w-full flex justify-center sm:justify-start mb-4">
                 <Image
@@ -103,10 +103,10 @@ export const Services = () => {
                   className="w-32 h-16 sm:w-36 sm:h-20 md:w-40 md:h-24 object-contain"
                 />
               </div>
-              <p className="text-xl sm:text-2xl md:text-2xl font-semibold mb-2">
+              <p className="text-[22px] font-normal mb-2 text-white">
                 {item.title}
               </p>
-              <p className="text-sm sm:text-base md:text-base text-white/70">
+              <p className="text-base font-normal text-white/70 blur-[0.5px]">
                 {item.description}
               </p>
             </div>

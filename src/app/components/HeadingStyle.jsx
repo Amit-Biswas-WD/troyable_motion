@@ -1,5 +1,5 @@
 export const H1 = ({nameH1, className}) => {
-  return <h1 className={`sm:text-[46px] md:text-[54px] lg:text-[60px] font-medium text-white ${className}`}>{nameH1}</h1>;
+  return <h1 className={`sm:text-[35px] md:text-[48px] lg:text-[60px] font-medium text-white ${className}`}>{nameH1}</h1>;
 };
 
 export const H2 = ({nameH2, className}) => {

@@ -1,10 +1,9 @@
-
 import { Button } from "../Button";
-import { H1 } from "../HeadingStyle";
+import { H1, H2 } from "../HeadingStyle";
 
 export const Radison = () => {
   return (
-    <section className="container mx-auto my-32">
+    <section className="container mx-auto my-32 sm:px-7 md:px-8 lg:px-10">
       <div className="">
         <h2 className="flex justify-center items-center gap-3 text-white">
           <svg
@@ -21,13 +20,13 @@ export const Radison = () => {
           </svg>
           Radison
         </h2>
-
-        <H1
-          className="max-w-[540px] mx-auto text-center my-6"
-          nameH1={"Let’s talk about your next big move"}
+        <H2
+          className="sm:max-w-[320px] md:max-w-[400px] lg:max-w-[460px] 
+                       sm:text-[28px] md:text-[40px] lg:text-[50px] 
+                       font-medium text-white text-center mx-auto"
+          nameH2={"Let’s talk about your next big move"}
         />
-
-        <p className="max-w-[500px] mx-auto text-center text-lg font-normal text-white/80">
+        <p className="max-w-[350px] mx-auto text-center text-lg font-normal text-white/80 blur-[0.5px] my-5">
           Hop on a call with us to see how our services can accelerate your
           growth.
         </p>
@@ -35,7 +34,9 @@ export const Radison = () => {
           <Button className={""} text={"Schedule a quick call"} />
         </div>
         <div className="flex justify-center my-3">
-          <p className="text-white/60 font-normal">Its <span className="text-white font-medium">Free</span> </p>
+          <p className="text-white/60 font-normal">
+            Its <span className="text-white font-medium">Free</span>{" "}
+          </p>
         </div>
       </div>
     </section>
