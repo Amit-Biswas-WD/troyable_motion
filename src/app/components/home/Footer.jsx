@@ -15,7 +15,7 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="bg-gradient-to-r from-[#0a0a0a] via-[#1a0f24] to-[#0a0a0a] border-t border-white/10 py-10 px-7">
+    <footer className="bg-gradient-to-br from-white/4 via-[#512feb] to-white/4 border-t border-white/10 py-10 px-4 sm:px-0 md:p-0 lg:p-0">
       <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row justify-between gap-10 px-4">
         {/* Left Section */}
         <div className="flex-1 text-left">
@@ -50,6 +50,8 @@ export const Footer = () => {
             ))}
           </div>
         </div>
+
+        {/* <div className="bg-gradient-to-br from-white/4 via-[#512feb] to-white/4 border-t"></div> */}
 
         {/* Middle Section */}
         <div className="flex flex-col sm:flex-row sm:justify-between gap-6 sm:gap-0 mt-6 sm:mt-0">

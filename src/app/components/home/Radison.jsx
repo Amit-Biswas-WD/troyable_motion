@@ -3,7 +3,7 @@ import { H1, H2 } from "../HeadingStyle";
 
 export const Radison = () => {
   return (
-    <section className="max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-7">
+    <section className="max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-4 sm:px-0 md:p-0 lg:p-0">
       <div className="">
         <h2 className="flex justify-center items-center gap-3 text-white">
           <svg

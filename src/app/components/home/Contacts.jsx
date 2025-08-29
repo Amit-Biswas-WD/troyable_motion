@@ -4,6 +4,7 @@ import { BiPhoneCall } from "react-icons/bi";
 import { CiLocationOn } from "react-icons/ci";
 import { H2 } from "../HeadingStyle";
 import { SectionTitle } from "../SectionTitle";
+import { motion } from "framer-motion";
 
 export const Contacts = () => {
   const handleSubmit = (e) => {
@@ -15,11 +16,39 @@ export const Contacts = () => {
     console.log("Form submitted!", name, email, message);
   };
 
+  const leftDivVariants = {
+    hidden: { opacity: 0, x: -100 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { type: "spring", stiffness: 70, damping: 20, delay: 0.2 },
+    },
+  };
+
+  const rightDivVariants = {
+    hidden: { opacity: 0, x: 100 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { type: "spring", stiffness: 70, damping: 20, delay: 0.2 },
+    },
+  };
+
   return (
-    <section id="contact" className="scroll-mt-[80px] max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-7">
+    <section
+      id="contact"
+      className="scroll-mt-[80px] max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-4 sm:px-0 md:p-0 lg:p-0"
+    >
       <SectionTitle heading={"Contacts"} paragraph={""} title={""} />
       <div className="grid md:grid-cols-2 grid-cols-1 gap-6 md:gap-8 lg:gap-10">
-        <div className="w-full text-center md:text-left mx-auto md:order-1 order-1">
+        {/* Left Div */}
+        <motion.div
+          className="w-full text-center md:text-left mx-auto md:order-1 order-1"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={leftDivVariants}
+        >
           <H2
             className="max-w-[500px] md:max-w-[460px] lg:max-w-[600px] 
                text-[28px] md:text-[40px] lg:text-[50px] 
@@ -48,9 +77,16 @@ export const Contacts = () => {
               43 Roselle St. New York
             </li>
           </ul>
-        </div>
+        </motion.div>
 
-        <div className="text-[#ffffffb3] md:order-2 order-2 md:px-6">
+        {/* Right Div */}
+        <motion.div
+          className="text-[#ffffffb3] md:order-2 order-2 md:px-6"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={rightDivVariants}
+        >
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Name */}
             <div>
@@ -121,7 +157,7 @@ export const Contacts = () => {
               Submit
             </button>
           </form>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

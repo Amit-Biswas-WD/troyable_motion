@@ -59,7 +59,7 @@ const data = [
 
 export const Testimonials = () => {
   return (
-    <section className="max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-7">
+    <section className="max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-4 sm:px-0 md:p-0 lg:p-0">
       <SectionTitle
         heading={"Testimonials"}
         paragraph={"Discover how we’ve driven growth and innovation."}
@@ -69,22 +69,27 @@ export const Testimonials = () => {
         {data.map((item) => (
           <div
             key={item.id}
-            className="col-span-1 bg-[rgba(49,48,48,0.06)] border border-[rgba(255,255,255,0.1)] rounded-4xl px-4 md:px-5 lg:px-6 sm:py-3 md:py-4 lg:py-5 text-white max-w-[553px]"
+            className="col-span-1 bg-[rgba(49,48,48,0.06)] border border-[rgba(255,255,255,0.1)] rounded-4xl px-4 md:px-5 lg:px-6 sm:py-3 md:py-4 lg:py-5 text-white max-w-[553px] overflow-hidden"
           >
-            <p className="text-white/70 font-normal text-base blur-[0.5px]">
-              "{item.review}"
-            </p>
-            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 md:gap-5 lg:gap-6 mt-4 mx-auto">
+            <div className="relative">
+              <p className="text-white/70 font-normal text-base blur-[0.5px]">
+                "{item.review}"
+              </p>
+              <div className="absolute -top-4 -right-4 w-16 h-16 bg-[#512feb] blur-[56px]"></div>
+            </div>
+            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-2 md:gap-3 lg:gap-4 mt-4 mx-auto">
               {/* Image */}
-              <div className="w-11 h-11 my-auto">
-                <img className="w-full h-full rounded-xl" src={item.image} alt="" />
+              <div className="w-12 h-12 my-auto p-1 rounded-xl bg-white/20 blur-[0.1px]">
+                <img
+                  className="w-full h-full rounded-xl"
+                  src={item.image}
+                  alt=""
+                />
               </div>
 
               {/* Text */}
               <div className="md:mt-[2px] mt-[2px]">
-                <p className="text-lg text-white font-normal">
-                  {item.name}
-                </p>
+                <p className="text-lg text-white font-normal">{item.name}</p>
                 <p className="text-white/70 font-light text-base flex items-center gap-1 md:gap-1 blur-[0.5px]">
                   {item.role} :<span>{item.company}</span>
                 </p>

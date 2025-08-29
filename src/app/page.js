@@ -1,8 +1,9 @@
 import { Benefits } from "./components/home/Benefits";
 import { Contacts } from "./components/home/Contacts";
 import { FAQ } from "./components/home/FAQ";
+// import { FooterCopy } from "./components/home/FooterCopy";
 import { Footer } from "./components/home/Footer";
-// import Motion from "./components/home/Motion";
+import Motion from "./components/home/Motion";
 import { Navbar } from "./components/home/Navbar";
 import { Plans } from "./components/home/Plans";
 import { Process } from "./components/home/Process";
@@ -25,8 +26,9 @@ export default function Home() {
       <FAQ />
       <Radison />
       <Footer />
+      {/* <FooterCopy /> */}
 
-      {/* <Motion /> */}
+      <Motion />
     </>
   );
 }

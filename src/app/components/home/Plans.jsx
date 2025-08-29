@@ -66,7 +66,10 @@ const data = [
 
 export const Plans = () => {
   return (
-    <section id="plans" className="scroll-mt-[80px] max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-7">
+    <section
+      id="plans"
+      className="scroll-mt-[80px] max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-4 sm:px-0 md:p-0 lg:p-0"
+    >
       <SectionTitle
         heading={"Plans"}
         paragraph={"Transparent pricing designed to fit your requirements."}
@@ -79,17 +82,16 @@ export const Plans = () => {
           return (
             <div
               key={item.id}
-              className={`
-          bg-white/4 border border-[rgba(255,255,255,0.1)] 
-          rounded-4xl px-5 md:px-6 lg:px-7 py-4 md:py-5 lg:py-6 text-white
-          ${index === 2 ? "md:col-span-2 lg:col-span-1" : "col-span-1"}
-        `}
+              className={`bg-white/4 border border-[rgba(255,255,255,0.1)] rounded-4xl px-5 md:px-6 lg:px-7 py-4 md:py-5 lg:py-6 text-white overflow-hidden ${
+                index === 2 ? "md:col-span-2 lg:col-span-1" : "col-span-1"
+              }`}
             >
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 relative">
                 <Icon className="text-4xl w-10 h-10 text-white p-[6px]" />
                 <p className="text-white text-base font-light">
                   <span>{item.category}</span>
                 </p>
+                <div className="absolute -top-4 -left-4 w-14 h-14 bg-[#512feb] blur-[60px]"></div>
               </div>
 
               <h2 className="text-[36px] md:text-[44px] lg:text-[50px] font-medium text-white mb-2 mt-[8px]">
@@ -109,15 +111,19 @@ export const Plans = () => {
 
               <Button className={"w-full my-5"} text={item.action} />
 
-              <div className="mb-4 space-y-2">
+              <div className="mb-4 space-y-2 relative">
                 {item.features.map((feature, fIndex) => (
-                  <div key={fIndex} className="flex items-center gap-2 blur-[0.4px]">
+                  <div
+                    key={fIndex}
+                    className="flex items-center gap-2 blur-[0.4px]"
+                  >
                     <div className="p-2 bg-white/[12%] rounded-[9px]">
                       <GoCheck className="text-white w-[14px] h-[14px]" />
                     </div>
                     <p className="text-base font-normal">{feature}</p>
                   </div>
                 ))}
+                <div className="absolute -bottom-4 -right-4 w-14 h-14 bg-[#512feb] blur-[60px]"></div>
               </div>
             </div>
           );
