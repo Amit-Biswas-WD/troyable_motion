@@ -1,11 +1,29 @@
 "use client";
-
 import { SectionTitle } from "../SectionTitle";
 import { PiStackSimple } from "react-icons/pi";
 import { GoStack } from "react-icons/go";
 import { PiStackPlusLight } from "react-icons/pi";
 import { Button } from "../Button";
 import { GoCheck } from "react-icons/go";
+import { motion } from 'framer-motion';
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { type: "spring", stiffness: 70, damping: 20 },
+  },
+};
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
 
 const data = [
   {
@@ -76,15 +94,22 @@ export const Plans = () => {
         title={"Flexible plans for growth"}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-6">
+      <motion.div
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-6"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+        variants={containerVariants}
+      >
         {data.map((item, index) => {
           const Icon = item.icon;
           return (
-            <div
+            <motion.div
               key={item.id}
               className={`bg-white/4 border border-[rgba(255,255,255,0.1)] rounded-4xl px-5 md:px-6 lg:px-7 py-4 md:py-5 lg:py-6 text-white overflow-hidden ${
                 index === 2 ? "md:col-span-2 lg:col-span-1" : "col-span-1"
               }`}
+              variants={cardVariants}
             >
               <div className="flex items-center gap-2 relative">
                 <Icon className="text-4xl w-10 h-10 text-white p-[6px]" />
@@ -125,10 +150,10 @@ export const Plans = () => {
                 ))}
                 <div className="absolute -bottom-4 -right-4 w-14 h-14 bg-[#512feb] blur-[60px]"></div>
               </div>
-            </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
     </section>
   );
 };
