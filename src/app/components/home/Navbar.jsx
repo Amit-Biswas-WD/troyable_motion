@@ -6,22 +6,17 @@ import { OutlineButton } from "../OutlineButton";
 import Marquee from "react-fast-marquee";
 import { motion, AnimatePresence } from "framer-motion";
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        when: "beforeChildren",
-      },
-    },
-  };
+const container = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.2 },
+  },
+};
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 50, scale: 0.8 },
-    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8 } },
-  };
-
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
 
 const navData = [
   { id: 1, title: "Process" },
@@ -120,76 +115,77 @@ export const Navbar = () => {
         </div>
       </header>
 
-     <motion.div
-      className="pt-[80px] scroll-mt-[80px]"
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-    >
-      {/* Banner Section */}
-      <div className="max-w-[1200px] mx-auto text-center md:py-12 px-6">
-        <motion.div variants={itemVariants}>
-          <h2 className="inline-flex justify-center items-center gap-2 md:gap-3 lg:gap-4 text-white text-[12px] md:text-[14px] lg:text-base border border-white/15 py-[6px] md:py-[8px] lg:py-2 px-2 md:px-3 lg:px-4 w-fit rounded-lg bg-white/5 mx-auto">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="25.714"
-              height="26.25"
-              fill="none"
-              overflow="visible"
-            >
-              <path
-                d="M 12.857 6.563 C 12.857 10.187 9.979 13.125 6.429 13.125 L 0 13.125 L 0 6.563 C 0 2.938 2.878 0 6.429 0 C 9.979 0 12.857 2.938 12.857 6.563 Z M 12.857 19.688 C 12.857 16.063 15.735 13.125 19.286 13.125 L 25.714 13.125 L 25.714 19.688 C 25.714 23.312 22.836 26.25 19.286 26.25 C 15.735 26.25 12.857 23.312 12.857 19.688 Z M 0 19.688 C 0 23.312 2.878 26.25 6.429 26.25 L 12.857 26.25 L 12.857 19.688 C 12.857 16.063 9.979 13.125 6.429 13.125 C 2.878 13.125 0 16.063 0 19.688 Z M 25.714 6.563 C 25.714 2.938 22.836 0 19.286 0 L 12.857 0 L 12.857 6.563 C 12.857 10.187 15.735 13.125 19.286 13.125 C 22.836 13.125 25.714 10.187 25.714 6.563 Z"
-                fill="rgb(255, 255, 255)"
-              />
-            </svg>
-            Radison - AI Automation Partner
-          </h2>
-        </motion.div>
-
-        <motion.div variants={itemVariants}>
-          <H1
-            className="max-w-[380px] md:max-w-[640px] lg:max-w-[900px] mx-auto text-center my-6"
-            nameH1={"Transforming workflows with AI powered automation"}
-          />
-        </motion.div>
-
-        <motion.p
-          variants={itemVariants}
-          className="max-w-[360px] md:max-w-[490px] lg:max-w-[500px] mx-auto text-base md:text-base lg:text-lg font-normal text-white/80"
-        >
-          Experience the future of business with intelligent, scalable
-          automation solutions tailored to your needs
-        </motion.p>
-
-        <motion.div
-          variants={itemVariants}
-          className="flex justify-center gap-6 my-8"
-        >
-          <Button text={"Our Service"} />
-          <OutlineButton OutLine={"See Plans"} />
-        </motion.div>
-
-        <motion.div
-          variants={itemVariants}
-          className="max-w-[360px] md:max-w-[460px] lg:max-w-[440px] mx-auto text-white mt-20"
-        >
-          <Marquee gradient={false} speed={50} pauseOnHover={true}>
-            <h2 className="text-base md:text-lg lg:text-xl font-medium md:font-semibold lg:font-bold mr-8">
-              MyComponent 1
+      <motion.div
+        className="pt-[80px] scroll-mt-[80px]"
+        variants={container}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.3 }}
+      >
+        {/* Banner Section */}
+        <div className="max-w-[1200px] mx-auto text-center md:py-12 px-6">
+          <motion.div variants={fadeUp}>
+            <h2 className="inline-flex justify-center items-center gap-2 md:gap-3 lg:gap-4 text-white text-[12px] md:text-[14px] lg:text-base border border-white/15 py-[6px] md:py-[8px] lg:py-2 px-2 md:px-3 lg:px-4 w-fit rounded-lg bg-white/5">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="25.714"
+                height="26.25"
+                fill="none"
+                overflow="visible"
+              >
+                <path
+                  d="M 12.857 6.563 C 12.857 10.187 9.979 13.125 6.429 13.125 L 0 13.125 L 0 6.563 C 0 2.938 2.878 0 6.429 0 C 9.979 0 12.857 2.938 12.857 6.563 Z M 12.857 19.688 C 12.857 16.063 15.735 13.125 19.286 13.125 L 25.714 13.125 L 25.714 19.688 C 25.714 23.312 22.836 26.25 19.286 26.25 C 15.735 26.25 12.857 23.312 12.857 19.688 Z M 0 19.688 C 0 23.312 2.878 26.25 6.429 26.25 L 12.857 26.25 L 12.857 19.688 C 12.857 16.063 9.979 13.125 6.429 13.125 C 2.878 13.125 0 16.063 0 19.688 Z M 25.714 6.563 C 25.714 2.938 22.836 0 19.286 0 L 12.857 0 L 12.857 6.563 C 12.857 10.187 15.735 13.125 19.286 13.125 C 22.836 13.125 25.714 10.187 25.714 6.563 Z"
+                  fill="rgb(255, 255, 255)"
+                />
+              </svg>
+              Radison - AI Automation Partner
             </h2>
-            <h2 className="text-base md:text-lg lg:text-xl font-medium md:font-semibold lg:font-bold mr-8">
-              MyComponent 2
-            </h2>
-            <h2 className="text-base md:text-lg lg:text-xl font-medium md:font-semibold lg:font-bold mr-8">
-              MyComponent 3
-            </h2>
-            <h2 className="text-base md:text-lg lg:text-xl font-medium md:font-semibold lg:font-bold mr-8">
-              MyComponent 4
-            </h2>
-          </Marquee>
-        </motion.div>
-      </div>
-    </motion.div>
+          </motion.div>
+
+          <motion.div variants={fadeUp}>
+            <H1
+              className="max-w-[380px] md:max-w-[640px] lg:max-w-[900px] mx-auto text-center my-6"
+              nameH1={"Transforming workflows with AI powered automation"}
+            />
+          </motion.div>
+
+          <motion.p
+            variants={fadeUp}
+            className="max-w-[360px] md:max-w-[490px] lg:max-w-[500px] mx-auto text-base md:text-base lg:text-lg font-normal text-white/80"
+          >
+            Experience the future of business with intelligent, scalable
+            automation solutions tailored to your needs
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            className="flex justify-center gap-6 my-8"
+          >
+            <Button text={"Our Service"} />
+            <OutlineButton OutLine={"See Plans"} />
+          </motion.div>
+
+          <motion.div
+            variants={fadeUp}
+            className="max-w-[360px] md:max-w-[460px] lg:max-w-[440px] mx-auto text-white mt-20"
+          >
+            <Marquee gradient={false} speed={50} pauseOnHover={true}>
+              <h2 className="text-base md:text-lg lg:text-xl font-medium md:font-semibold lg:font-bold mr-8">
+                MyComponent 1
+              </h2>
+              <h2 className="text-base md:text-lg lg:text-xl font-medium md:font-semibold lg:font-bold mr-8">
+                MyComponent 2
+              </h2>
+              <h2 className="text-base md:text-lg lg:text-xl font-medium md:font-semibold lg:font-bold mr-8">
+                MyComponent 3
+              </h2>
+              <h2 className="text-base md:text-lg lg:text-xl font-medium md:font-semibold lg:font-bold mr-8">
+                MyComponent 4
+              </h2>
+            </Marquee>
+          </motion.div>
+        </div>
+      </motion.div>
     </>
   );
 };

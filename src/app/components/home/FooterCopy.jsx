@@ -19,9 +19,8 @@ export const FooterCopy = () => {
       <div className="relative max-w-[1200px] mx-auto z-10">
         {/* Gradient Behind Main Div */}
         <div
-          className="absolute inset-[80px] 
-  bg-gradient-to-tl from-[#512feb]/70 via-[#917feb]/50 to-white/20 
-  blur-[60px] pointer-events-none rounded-[40px] z-0"
+          className="absolute inset-0 bg-gradient-to-tl from-[#0a0a0a] via-[#512feb]/40 to-[#0a0a0a]
+               blur-[80px]  bg-center rotate-y-40 rotate-175   pointer-events-none z-0"
         />
 
         <div className="flex flex-col sm:flex-row justify-between gap-10 px-4 relative z-10">

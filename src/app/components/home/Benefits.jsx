@@ -59,7 +59,7 @@ export const Benefits = () => {
   return (
     <section
       id="benefits"
-      className="scroll-mt-[80px] max-w-[1200px] lg:my-32 md:my-32 my-12 mx-auto px-4 sm:px-0 md:p-0 lg:p-0"
+      className="scroll-mt-[80px] max-w-[1200px] lg:my-32 md:my-32 my-12 mx-auto px-4 sm:px-4 md:px-4 lg:px-4"
     >
       <SectionTitle
         heading={"Benefits"}

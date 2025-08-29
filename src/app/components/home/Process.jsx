@@ -62,14 +62,14 @@ export const Process = () => {
   return (
     <section
       id="process"
-      className="scroll-mt-[80px] max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-4 sm:px-0 md:p-0 lg:p-0"
+      className="scroll-mt-[80px] max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-4 sm:px-4 md:px-4 lg:px-4"
     >
       <SectionTitle
         heading={"Process"}
         paragraph={"A simple, effective approach to deliver excellence."}
         title={"Your path to excellence"}
       />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {data.map((item, index) => (
           <motion.div
             key={item.id}

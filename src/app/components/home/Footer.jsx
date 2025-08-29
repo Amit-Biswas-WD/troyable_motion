@@ -15,7 +15,7 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="bg-gradient-to-br from-white/4 via-[#512feb] to-white/4 border-t border-white/10 py-10 px-4 sm:px-0 md:p-0 lg:p-0">
+    <footer className="bg-gradient-to-br from-white/4 via-[#512feb] to-white/4 border-t border-white/10 py-10 px-4 sm:px-4 md:px-4 lg:px-4">
       <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row justify-between gap-10 px-4">
         {/* Left Section */}
         <div className="flex-1 text-left">

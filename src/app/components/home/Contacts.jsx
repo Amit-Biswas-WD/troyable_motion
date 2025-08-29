@@ -37,7 +37,7 @@ export const Contacts = () => {
   return (
     <section
       id="contact"
-      className="scroll-mt-[80px] max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-4 sm:px-0 md:p-0 lg:p-0"
+      className="scroll-mt-[80px] max-w-[1200px] mx-auto lg:my-32 md:my-32 my-12 px-4 sm:px-4 md:px-4 lg:px-4"
     >
       <SectionTitle heading={"Contacts"} paragraph={""} title={""} />
       <div className="grid md:grid-cols-2 grid-cols-1 gap-6 md:gap-8 lg:gap-10">
