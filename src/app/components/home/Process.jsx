@@ -1,5 +1,7 @@
+"use client";
 import Image from "next/image";
 import { SectionTitle } from "../SectionTitle";
+import { motion } from "framer-motion";
 
 const data = [
   {
@@ -26,6 +28,37 @@ const data = [
 ];
 
 export const Process = () => {
+  const getVariants = (index) => {
+    if (index === 0) {
+      return {
+        hidden: { opacity: 0, x: -100 },
+        visible: {
+          opacity: 1,
+          x: 0,
+          transition: { type: "spring", stiffness: 70, damping: 20 },
+        },
+      };
+    } else if (index === 2) {
+      return {
+        hidden: { opacity: 0, x: 100 },
+        visible: {
+          opacity: 1,
+          x: 0,
+          transition: { type: "spring", stiffness: 70, damping: 20 },
+        },
+      };
+    } else {
+      return {
+        hidden: { opacity: 0, y: 50 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: { type: "spring", stiffness: 70, damping: 20 },
+        },
+      };
+    }
+  };
+
   return (
     <section
       id="process"
@@ -36,29 +69,33 @@ export const Process = () => {
         paragraph={"A simple, effective approach to deliver excellence."}
         title={"Your path to excellence"}
       />
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-6">
-        {data.map((data) => (
-          <div
-            key={data.id}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {data.map((item, index) => (
+          <motion.div
+            key={item.id}
             className="col-span-1 text-white p-4 md:p-5 lg:p-6 bg-white/4 border border-[rgba(255,255,255,0.1)] rounded-xl"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={getVariants(index)}
           >
             <div className="relative w-full h-[180px] rounded-lg mb-4 overflow-hidden">
               <Image
-                src={data.image}
-                alt="Not Found"
+                src={item.image}
+                alt={item.title}
                 fill
                 className="object-cover"
               />
             </div>
-            <div className="">
+            <div>
               <p className="text-[22px] font-normal mb-2 text-white">
-                {data.title}
+                {item.title}
               </p>
               <p className="text-base font-normal text-white/70 blur-[0.5px]">
-                {data.description}
+                {item.description}
               </p>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>
